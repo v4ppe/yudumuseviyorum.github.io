@@ -1,1 +1,271 @@
-s
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senin İçin 🌷</title>
+
+<style>
+* {
+ box-sizing: border-box;
+}
+
+body {
+ margin: 0;
+ min-height: 100vh;
+ overflow-x: hidden;
+ font-family: Georgia, serif;
+ color: white;
+ background: #050509;
+ text-align: center;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+}
+
+.screen {
+ position: relative;
+ z-index: 2;
+ width: 90%;
+ max-width: 650px;
+ margin: auto;
+ padding: 25px;
+ display: none;
+ animation: appear 1s ease;
+}
+
+.screen.active {
+ display: block;
+}
+
+.stars {
+ position: fixed;
+ inset: 0;
+ pointer-events: none;
+ background-image:
+ radial-gradient(white 1px, transparent 1px),
+ radial-gradient(#aaa 1px, transparent 1px);
+ background-size: 70px 70px, 110px 110px;
+ background-position: 0 0, 35px 45px;
+ opacity: .65;
+ z-index: 0;
+}
+
+.screen {
+ position: relative;
+ z-index: 2;
+ width: 90%;
+ max-width: 650px;
+ padding: 25px;
+ display: none;
+ animation: appear 1s ease;
+}
+.screen.active {
+ display: block;
+}
+.screen.active {
+ display: block;
+}
+
+h1 {
+ font-size: clamp(30px, 7vw, 48px);
+ color: #ffd4e4;
+}
+
+p {
+ font-size: 19px;
+ line-height: 1.7;
+}
+
+button {
+ border: 0;
+ border-radius: 30px;
+ padding: 15px 35px;
+ background: linear-gradient(120deg, #f5a6c7, #fff0f6);
+ color: #54243d;
+ font-size: 18px;
+ font-weight: bold;
+ cursor: pointer;
+ box-shadow: 0 0 25px #f5a6c755;
+ margin-top: 20px;
+}
+
+button:active {
+ transform: scale(.96);
+}
+
+@keyframes appear {
+ from {
+  opacity: 0;
+  transform: translateY(20px);
+ }
+ to {
+  opacity: 1;
+  transform: translateY(0);
+ }
+}
+
+.tulips {
+ display: flex;
+ justify-content: center;
+ align-items: end;
+ flex-wrap: wrap;
+ gap: 12px;
+ margin: 35px auto;
+ max-width: 500px;
+ min-height: 180px;
+}
+
+.tulip {
+ font-size: 65px;
+ display: inline-block;
+ transform: translateY(100px) scale(.2);
+ opacity: 0;
+ animation: bloom 1.5s ease forwards;
+}
+
+.tulip:nth-child(2n) {
+ animation-delay: .3s;
+}
+
+.tulip:nth-child(3n) {
+ animation-delay: .6s;
+}
+
+@keyframes bloom {
+ to {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+ }
+}
+
+.photo {
+ width: 100%;
+ max-width: 330px;
+ height: 370px;
+ object-fit: cover;
+ border-radius: 20px;
+ border: 3px solid #f5c2d8;
+ box-shadow: 0 0 35px #f5a6c755;
+}
+
+.photo-count {
+ color: #f6c7dc;
+ font-size: 15px;
+}
+
+.final-heart {
+ font-size: 65px;
+ animation: heart 1.2s infinite;
+}
+
+@keyframes heart {
+ 50% {
+  transform: scale(1.2);
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<section class="screen active" id="welcome">
+ <div style="font-size:65px">🌸</div>
+ <h1>Sana küçük bir sürprizim var...</h1>
+ <p>Benimle birlikte güzel bir yolculuğa çıkmaya hazır mısın?</p>
+ <button onclick="showTulips()">Devam ❤️</button>
+</section>
+
+<section class="screen" id="flowers">
+ <h1>Senin için açtılar... 🌷</h1>
+ <p>Her biri senin kadar güzel.</p>
+
+ <div class="tulips">
+  <span class="tulip">🌷</span>
+  <span class="tulip">🤍</span>
+  <span class="tulip">🌷</span>
+  <span class="tulip">🤍</span>
+  <span class="tulip">🌷</span>
+  <span class="tulip">🤍</span>
+  <span class="tulip">🌷</span>
+  <span class="tulip">🤍</span>
+ </div>
+
+ <p>Şimdi sana küçük bir anı yolculuğu hazırladım. ❤️</p>
+ <button onclick="showPhoto(0)">Fotoğraflara bakalım</button>
+</section>
+
+<section class="screen" id="photos">
+ <h1>Bir zamanlar... 🤍</h1>
+
+ <img class="photo" id="photo"
+ src="/fotograflar/foto1.jpeg"
+ alt="Çocukluk fotoğrafı">
+
+ <p class="photo-count" id="counter">1 / 6</p>
+
+ <button id="next" onclick="nextPhoto()">Sonraki ❤️</button>
+</section>
+
+<section class="screen" id="ending">
+ <div class="final-heart">❤️</div>
+ <h1>Sen benim en güzel tesadüfümsün.</h1>
+ <p>İyi ki hayatıma girdin.</p>
+ <p>Her çiçek senin kadar güzel açamaz.<br>
+ <strong>Seni çok seviyorum.</strong> 🌷</p>
+</section>
+
+<script>
+function show(id) {
+ document.querySelectorAll('.screen').forEach(s => {
+  s.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+}
+
+function showTulips() {
+ show('flowers');
+}
+
+const photos = [
+ '/fotograflar/foto1.jpeg',
+ '/fotograflar/foto2.jpeg',
+ '/fotograflar/foto3.jpeg',
+ '/fotograflar/foto4.jpeg',
+ '/fotograflar/foto5.jpeg',
+ '/fotograflar/foto6.jpeg'
+];
+
+let current = 0;
+
+function showPhoto(index) {
+ current = index;
+ show('photos');
+ updatePhoto();
+}
+
+function updatePhoto() {
+ document.getElementById('photo').src = photos[current];
+
+ document.getElementById('counter').textContent =
+ (current + 1) + ' / ' + photos.length;
+
+ document.getElementById('next').textContent =
+ current === photos.length - 1 ? 'Son mesaj ❤️' : 'Sonraki ❤️';
+}
+
+function nextPhoto() {
+ if (current < photos.length - 1) {
+  current++;
+  updatePhoto();
+ } else {
+  show('ending');
+ }
+}
+</script>
+
+</body>
+</html>
