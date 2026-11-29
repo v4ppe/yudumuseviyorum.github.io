@@ -1,1 +1,0 @@
-# yudumuseviyorum.github.io
